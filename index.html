@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Портфолио учебных работ | Солнышкина Ангелина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Times New Roman', serif;
+            background: #f8f9fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0b2b3d 0%, #1a4a6f 100%);
+            color: white;
+            padding: 48px 0 40px;
+            text-align: center;
+            border-radius: 0 0 32px 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .subhead {
+            margin-top: 12px;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            display: inline-block;
+            padding-top: 12px;
+        }
+
+        /* Навигация (простая) */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #ffd966;
+        }
+
+        /* Основной контент */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 48px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #1a4a6f;
+            display: inline-block;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+            margin-bottom: 56px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #e9edf2;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+
+        .card-content {
+            padding: 22px 24px 24px;
+            flex: 1;
+        }
+
+        .work-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0b2b3d;
+            line-height: 1.3;
+        }
+
+        .work-desc {
+            color: #2c3e50;
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+        }
+
+        .work-meta {
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 16px;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            background: #eef2fa;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1a4a6f;
+        }
+
+        /* Секция об авторе */
+        .about {
+            background: #ffffffdd;
+            border-radius: 28px;
+            padding: 32px 36px;
+            margin: 32px 0 48px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .about h2 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: #0b2b3d;
+        }
+
+        .footer {
+            background: #0f2c3b;
+            color: #bdd3e6;
+            text-align: center;
+            padding: 28px 0;
+            margin-top: 40px;
+            border-radius: 28px 28px 0 0;
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 0 16px;
+            }
+            .header h1 {
+                font-size: 1.9rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            .about {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <h1>📚 Портфолио учебных работ</h1>
+        <p>Солнышкина Ангелина | Лингвистика, информационные технологии, цифровые инструменты</p>
+        <div class="nav-links">
+            <a href="#works">Работы</a>
+            <a href="#about">Обо мне</a>
+            <a href="#contact">Контакты</a>
+        </div>
+        <div class="subhead">✨ Семестровые проекты, лабораторные, исследования и практики</div>
+    </div>
+</div>
+
+<div class="container" id="works">
+    <h2 class="section-title">📌 Выполненные работы</h2>
+    <div class="works-grid">
+        
+        <!-- 1. Электронные словари -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">📖 Электронные словари: поиск и анализ</div>
+                <div class="work-desc">Практическое исследование онлайн-словарей (slovaronline.com, Словопедия, проект «Знаете слово?»). Выполнен поиск редкого термина, анализ категорий и функционала, работа со словарём сокращений.</div>
+                <div class="work-meta"><span class="badge">лексикография</span><span>📁 2 стр.</span></div>
+            </div>
+        </div>
+
+        <!-- 2. Поиск с подстановочными знаками -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🔍 Регулярные выражения и поиск в тексте</div>
+                <div class="work-desc">Лабораторная работа по поиску слов с заданными паттернами: слова из пяти букв, шестибуквенные на «s…r», трёхбуквенные на гласную, суффикс -tion и цепочки согласных.</div>
+                <div class="work-meta"><span class="badge">автоматическая обработка текста</span><span>✅ 6 заданий</span></div>
+            </div>
+        </div>
+
+        <!-- 3. Пользовательское соглашение Яндекса -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">⚖️ Анализ «Пользовательского соглашения сервисов Яндекс»</div>
+                <div class="work-desc">Изучение юридического документа: адрес соглашения, основания для удаления контента, перечень собираемых персональных данных, запрещённые действия пользователя и определение назначения ПС.</div>
+                <div class="work-meta"><span class="badge">правовая грамотность</span><span>📜 5 вопросов</span></div>
+            </div>
+        </div>
+
+        <!-- 4. Каталог образовательных ресурсов -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🏫 Каталог образовательных ресурсов (Российское образование)</div>
+                <div class="work-desc">Знакомство с порталом ro-edu.ru, выделение пяти ключевых разделов: федеральные ресурсы, учебные издания, материалы ЕГЭ/ОГЭ, конференции и нормативные документы.</div>
+                <div class="work-meta"><span class="badge">педагогика</span><span>🔗 ro-edu.ru</span></div>
+            </div>
+        </div>
+
+        <!-- 5. Сравнение онлайн-переводчиков -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🌐 Сопоставление Google Translate, PROMT и DeepL</div>
+                <div class="work-desc">Прямой и обратный перевод специализированного текста, анализ затрат времени, качества, необходимости постредактирования и типичных ошибок на примере PROMT.</div>
+                <div class="work-meta"><span class="badge">машинный перевод</span><span>⚡ 4 критерия</span></div>
+            </div>
+        </div>
+
+        <!-- 6. НКРЯ: параллельный корпус (русский → белорусский) -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🇧🇾 Способы перевода причастий (НКРЯ)</div>
+                <div class="work-desc">На материале произведения «И дольше века длится день» выявлены способы передачи русских действительных причастий на белорусский язык: сохранение формы, страдательное причастие, прилагательное, деепричастие, придаточная часть.</div>
+                <div class="work-meta"><span class="badge">корпусная лингвистика</span><span>📖 8 типов</span></div>
+            </div>
+        </div>
+
+        <!-- 7. НКРЯ: анализ фразы "по неведению" -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">📊 Частотность и n-граммы «по неведению»</div>
+                <div class="work-desc">Работа с основным корпусом: распределение по жанрам, относительная частота (0,03 ipm), примеры 3-грамм и 4-грамм, сравнение периодов 1970–1999 и 2000–2025.</div>
+                <div class="work-meta"><span class="badge">статистика языка</span><span>📉 247 вхождений</span></div>
+            </div>
+        </div>
+
+        <!-- 8. Нейросети в Рунете -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🧠 Обзор GigaChat, Шедеврум, Алисы AI</div>
+                <div class="work-desc">Тестирование российских нейросетей: генерация текстов, изображений, видео, режим рассуждений. Сравнение функционала и сценариев использования в образовании.</div>
+                <div class="work-meta"><span class="badge">искусственный интеллект</span><span>🤖 3 сервиса</span></div>
+            </div>
+        </div>
+
+        <!-- 9. Синтез речи -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🗣️ Сравнение TTS-сервисов (Acapela, FreeTTS и др.)</div>
+                <div class="work-desc">Анализ онлайн-синтезаторов речи: естественность голоса, ограничения демо-версий, скорость работы. Выделены лучшие для аудиокниг и голосовых ассистентов.</div>
+                <div class="work-meta"><span class="badge">компьютерная лингвистика</span><span>🎙️ 6 сервисов</span></div>
+            </div>
+        </div>
+
+        <!-- 10. Расширенный поиск в Яндексе -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🔎 Стратегия поиска информации: операторы Яндекс</div>
+                <div class="work-desc">Изучение расширенного синтаксиса: &, &&, ~, ~~, |, +, -, /n, mime:, date:, #url=, поиск в заголовках и анкорах. Сформирован список литературы по филологии.</div>
+                <div class="work-meta"><span class="badge">информационный поиск</span><span>🧩 18 примеров</span></div>
+            </div>
+        </div>
+
+        <!-- 11. Словарь терминов по информатике -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">📚 Глоссарий: от автокода до жёсткого диска</div>
+                <div class="work-desc">Составлен словарь базовых понятий информатики (алгоритм, архитектура ЭВМ, база данных, драйвер, ёмкость памяти и др.) с краткими определениями — удобный справочник.</div>
+                <div class="work-meta"><span class="badge">терминология</span><span>💾 60+ терминов</span></div>
+            </div>
+        </div>
+
+        <!-- 12. Тесты (ссылки) -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">📝 Создание учебных тестов (Анкетолог, BankTestov)</div>
+                <div class="work-desc">Разработаны тестовые задания по русскому языку и литературе. Реализованы на платформах banktestov.ru, anketerolog.ru и onlinetestpad.com (вместо Яндекс Форм).</div>
+                <div class="work-meta"><span class="badge">педагогический дизайн</span><span>🧪 3 теста</span></div>
+            </div>
+        </div>
+
+        <!-- 13. Роль PowerPoint и Microsoft 365 в образовании -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">💻 Программные средства учителя: PowerPoint, Microsoft 365</div>
+                <div class="work-desc">Анализ этапов создания презентации: программа как инструмент сборки, как проигрыватель, категории контента (сырой vs структурированный) и совместная работа в облаке.</div>
+                <div class="work-meta"><span class="badge">цифровая дидактика</span><span>🎓 6 вопросов</span></div>
+            </div>
+        </div>
+
+        <!-- 14. Логика и алгоритмы -->
+        <div class="card">
+            <div class="card-content">
+                <div class="work-title">🧮 Алгебра логики: таблицы истинности, свойства алгоритмов</div>
+                <div class="work-desc">Основы математической логики: конъюнкция, дизъюнкция, инверсия. Решение логических выражений. Свойства алгоритма (точность, дискретность, массовость) и виды (линейный, ветвление, цикл).</div>
+                <div class="work-meta"><span class="badge">формальные системы</span><span>📐 примеры</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="about">
+    <div class="about">
+        <h2>📌 Обо мне</h2>
+        <p>Я, Солнышкина Ангелина, изучаю лингвистику и современные информационные технологии. Мои учебные работы охватывают корпусную лингвистику, машинный перевод, анализ электронных словарей, нейросети и педагогические аспекты применения цифровых инструментов. В портфолио собраны лабораторные, практикумы и проекты, выполненные за семестр. Каждая работа сопровождается кратким описанием, отражающим цель, методы и полученные результаты.</p>
+        <p style="margin-top: 16px;">Все работы выполнены самостоятельно с использованием открытых источников, поисковых систем, Национального корпуса русского языка, онлайн-словарей и сервисов ИИ.</p>
+    </div>
+</div>
+
+<div class="footer" id="contact">
+    <div class="container">
+        <p>📧 Контакт: angelina.sol@edu.ru (учебная почта)</p>
+        <p>🌐 Портфолио опубликовано в рамках дисциплины «Информационные технологии в лингвистике»</p>
+        <p style="margin-top: 12px; font-size: 0.85rem;">© 2026 | Все учебные материалы представлены для демонстрации</p>
+    </div>
+</div>
+
+</body>
+</html>
